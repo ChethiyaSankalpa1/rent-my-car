@@ -1,0 +1,599 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional date input styles */
+input[type="date"] {
+  position: relative;
+  color-scheme: light;
+  font-family: inherit;
+  min-height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.8;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E");
+  width: 20px;
+  height: 20px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  background-color: rgba(59, 130, 246, 0.1);
+  transform: scale(1.05);
+}
+
+input[type="date"]:focus::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  background-color: rgba(59, 130, 246, 0.15);
+}
+
+/* Date input text styling */
+input[type="date"]::-webkit-datetime-edit {
+  padding: 4px 0;
+}
+
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: #1f2937;
+  padding: 2px;
+  font-weight: 500;
+}
+
+input[type="date"]:focus::-webkit-datetime-edit-text,
+input[type="date"]:focus::-webkit-datetime-edit-month-field,
+input[type="date"]:focus::-webkit-datetime-edit-day-field,
+input[type="date"]:focus::-webkit-datetime-edit-year-field {
+  color: #111827;
+  background-color: rgba(59, 130, 246, 0.05);
+  border-radius: 3px;
+}
+
+/* Yellow and Black Calendar Theme - Exact Match */
+input[type="date"].calendar-input {
+  color-scheme: light;
+  background-color: #1F2937 !important;
+  color: #FBBF24 !important;
+  font-weight: 600;
+}
+
+input[type="date"].calendar-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(1) brightness(2);
+  opacity: 1;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+input[type="date"].calendar-input::-webkit-calendar-picker-indicator:hover {
+  background-color: rgba(251, 191, 36, 0.3);
+  transform: scale(1.15);
+}
+
+input[type="date"].calendar-input::-webkit-datetime-edit-text,
+input[type="date"].calendar-input::-webkit-datetime-edit-month-field,
+input[type="date"].calendar-input::-webkit-datetime-edit-day-field,
+input[type="date"].calendar-input::-webkit-datetime-edit-year-field {
+  color: #FBBF24 !important;
+  font-weight: 600;
+  padding: 2px 4px;
+  background-color: transparent;
+}
+
+input[type="date"].calendar-input:focus::-webkit-datetime-edit-text,
+input[type="date"].calendar-input:focus::-webkit-datetime-edit-month-field,
+input[type="date"].calendar-input:focus::-webkit-datetime-edit-day-field,
+input[type="date"].calendar-input:focus::-webkit-datetime-edit-year-field {
+  color: #FCD34D !important;
+  font-weight: 700;
+  background-color: rgba(251, 191, 36, 0.1);
+  border-radius: 3px;
+}
+
+/* White Calendar Input - White Background with Black Text */
+input[type="date"].calendar-input-white {
+  color-scheme: light;
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  font-weight: 700;
+}
+
+input[type="date"].calendar-input-white::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  filter: brightness(0) saturate(100%);
+  background-color: rgba(251, 191, 36, 0.1);
+}
+
+input[type="date"].calendar-input-white::-webkit-calendar-picker-indicator:hover {
+  background-color: rgba(251, 191, 36, 0.3);
+  transform: scale(1.1);
+}
+
+input[type="date"].calendar-input-white::-webkit-datetime-edit-text,
+input[type="date"].calendar-input-white::-webkit-datetime-edit-month-field,
+input[type="date"].calendar-input-white::-webkit-datetime-edit-day-field,
+input[type="date"].calendar-input-white::-webkit-datetime-edit-year-field {
+  color: #111827 !important;
+  font-weight: 700;
+  padding: 2px 4px;
+  background-color: transparent;
+}
+
+input[type="date"].calendar-input-white:focus::-webkit-datetime-edit-text,
+input[type="date"].calendar-input-white:focus::-webkit-datetime-edit-month-field,
+input[type="date"].calendar-input-white:focus::-webkit-datetime-edit-day-field,
+input[type="date"].calendar-input-white:focus::-webkit-datetime-edit-year-field {
+  color: #000000 !important;
+  font-weight: 800;
+  background-color: rgba(251, 191, 36, 0.15);
+  border-radius: 3px;
+}
+
+/* Placeholder styling for empty date */
+input[type="date"].calendar-input:invalid {
+  color: rgba(251, 191, 36, 0.5);
+}
+
+/* Placeholder when empty */
+input[type="date"]:invalid::-webkit-datetime-edit {
+  color: #9ca3af;
+}
+
+/* Mobile booking form scroll optimization */
+@media (max-width: 768px) {
+  .max-h-\[85vh\] {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+  }
+  
+  .max-h-\[85vh\]::-webkit-scrollbar {
+    width: 3px;
+  }
+  
+  .max-h-\[85vh\]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .max-h-\[85vh\]::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 2px;
+  }
+  
+  .max-h-\[85vh\]::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Consistent mobile and desktop calendar styling */
+@media (max-width: 768px) {
+  input[type="date"].calendar-input {
+    min-height: 44px;
+    max-height: 44px;
+    font-size: 14px;
+    /* Same yellow/black style as desktop */
+    background-color: #1F2937 !important;
+    color: #FBBF24 !important;
+    /* Prevent calendar from extending beyond viewport */
+    touch-action: manipulation;
+  }
+  
+  input[type="date"].calendar-input::-webkit-calendar-picker-indicator {
+    width: 20px;
+    height: 20px;
+    /* Same bright icon as desktop */
+    filter: invert(1) brightness(2);
+    padding: 2px;
+    margin-left: 4px;
+  }
+  
+  /* Mobile calendar input with white background */
+  input[type="date"].calendar-input-white {
+    min-height: 44px;
+    max-height: 44px;
+    font-size: 16px;
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
+    touch-action: manipulation;
+    font-weight: 700;
+  }
+  
+  input[type="date"].calendar-input-white::-webkit-calendar-picker-indicator {
+    width: 24px;
+    height: 24px;
+    padding: 3px;
+    margin-left: 6px;
+    filter: brightness(0) saturate(100%);
+  }
+  
+  input[type="date"] {
+    min-height: 44px;
+    max-height: 44px;
+    font-size: 16px;
+    /* Prevent zoom on iOS */
+    touch-action: manipulation;
+  }
+  
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+  }
+  
+  /* Ensure calendar modal is constrained to viewport */
+  input[type="date"]::-webkit-datetime-edit {
+    padding: 2px 0;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.8s ease-out;
+}
+
+/* Global CSS resets for full-screen layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom animations for search effects */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.5s ease-out forwards;
+}
+
+.animate-bounceIn {
+  animation: bounceIn 0.6s ease-out;
+}
+
+/* Smooth transitions for interactive elements */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll-triggered animations */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-animate.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-animate.stagger-child {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-animate.stagger-child.animate {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Header scroll effects */
+header.scrolled {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+header.scrolled .text-blue-600 {
+  color: #1e40af !important;
+}
+
+/* Parallax floating elements */
+.parallax-float {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Enhanced travel animations */
+@keyframes travelFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) translateX(15px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-35px) translateX(-10px) rotate(-2deg);
+  }
+  75% {
+    transform: translateY(-15px) translateX(-15px) rotate(1deg);
+  }
+}
+
+@keyframes advancedFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotateY(0deg) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-25px) translateX(20px) rotateY(90deg) scale(1.1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-40px) translateX(-15px) rotateY(180deg) scale(1.2);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(-20px) translateX(-20px) rotateY(270deg) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+.travel-float-1 {
+  animation: travelFloat 12s ease-in-out infinite;
+}
+
+.travel-float-2 {
+  animation: travelFloat 15s ease-in-out infinite reverse;
+}
+
+.travel-float-3 {
+  animation: travelFloat 18s ease-in-out infinite;
+}
+
+.advanced-float {
+  animation: advancedFloat 10s ease-in-out infinite;
+}
+
+/* Scroll progress indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 9999;
+}
+
+.scroll-progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #1e40af, #3b82f6);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* Advanced stagger animations */
+.stagger-up {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.stagger-up.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-scale {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stagger-scale.animate {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stagger-rotate {
+  opacity: 0;
+  transform: rotate(-10deg) scale(0.9);
+  transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.stagger-rotate.animate {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Travel-themed floating animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+.travel-float-1 {
+  animation: travelFloat 8s ease-in-out infinite;
+}
+
+.travel-float-2 {
+  animation: travelFloat 10s ease-in-out infinite reverse;
+}
+
+.travel-float-3 {
+  animation: travelFloat 12s ease-in-out infinite;
+}
+
+/* Calendar specific animations */
+@keyframes calendarFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) rotate(2deg) scale(1.05);
+  }
+  50% {
+    transform: translateY(-20px) rotate(-1deg) scale(1.1);
+  }
+  75% {
+    transform: translateY(-10px) rotate(1deg) scale(1.05);
+  }
+}
+
+.calendar-float {
+  animation: calendarFloat 6s ease-in-out infinite;
+}
+
+.calendar-pulse {
+  animation: calendarFloat 4s ease-in-out infinite;
+}
+
+/* Global Mobile Responsive Utilities */
+@media (max-width: 768px) {
+  /* Ensure all text is readable on mobile */
+  body {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  
+  /* Better mobile padding */
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Mobile-friendly buttons */
+  button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  
+  /* Mobile-friendly links */
+  a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    touch-action: manipulation;
+  }
+  
+  /* Prevent horizontal overflow */
+  html, body {
+    overflow-x: hidden;
+  }
+  
+  /* Mobile-optimized images */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Tablet Responsiveness */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Tablet-specific styles */
+  .container {
+    max-width: 100%;
+    padding: 0 2rem;
+  }
+}
+
+/* Better touch targets for all interactive elements */
+@media (hover: none) and (pointer: coarse) {
+  button, a, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
